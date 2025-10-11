@@ -6,7 +6,7 @@
 
 * Guilherme Daneliv
 * Alice Manuela da Silva de Azambuja
-* Mateus Augusto de Oliveira Assis
+* Mateus Augusto Oliveira de Assis
 
 ## 🎯Objetivo
 O objetivo é desenvolver, do zero, uma aplicação completa para o gerenciamento de tarefas — uma To-Do List — reforçando conceitos de Spring Boot, Spring Data JPA, mapeamento objeto-relacional (ORM) com Hibernate e a criação de endpoints REST funcionais.
@@ -73,8 +73,8 @@ TAREFAS-API
 * Inicialização do projeto no VS Code
 * Criação do Banco no PostgreSQL
 * Configuração do arquivo applications.proprieties
-* Criação do pacote repository e do arquivo TarefaRepository.java para configurar a interação com o banco usando o JPA
 * Criação do pacote model para definir a classe Tarefa.java bem como o mapeamento dela para uma entidade de banco usando as anotações JPA
+* Criação do pacote repository e do arquivo TarefaRepository.java para configurar a interação com o banco usando o JPA
 * Criação do pacote control para definir o controlador da aplicação (TarefaController.java) com todas as rotas solicitadas no trabalho
 * Testes iniciais com o Talend API Tester
 * Criação do pacote exception para definir o tratamento de erros personalizado (verificação - pontuação extra)
