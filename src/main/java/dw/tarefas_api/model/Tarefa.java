@@ -21,7 +21,7 @@ public class Tarefa {
     private long id;
 
     //Criação da coluna que serve para descrever a tarefa a ser realizada
-    //Define que a descrição não pode ser vazia
+    //Define que a descrição não pode ser vazia (aplicação da validação solicitada no trabalho)
     @NotBlank(message = "A descrição não pode estar vazia")
     @Column(length = 100, nullable = false)
     private String descricao;
@@ -31,7 +31,7 @@ public class Tarefa {
     private boolean concluida = false;
 
     //Número que representa a prioridade da tarefa
-    //Define os valores máximo e mínimo de prioridade
+    //Define os valores máximo e mínimo de prioridade (aplicação da validação solicitada)
     @Min(value = 1, message = "A prioridade mínima é 1")
     @Max(value = 5, message = "A prioridade máxima é 5")
     @Column(nullable = false)
@@ -43,6 +43,7 @@ public class Tarefa {
     }
 
     //Construtor com os parâmetros
+    //Não foi colocado os três parâmetros no construtor, porque o atributo concluída tem valor de início padrão e não é solicitado no POST e o PUT não usa esse construtor mas sim o padrão
     public Tarefa(String descricao, int prioridade) {
         this.descricao = descricao;
         this.prioridade = prioridade;

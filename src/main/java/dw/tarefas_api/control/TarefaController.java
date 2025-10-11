@@ -20,8 +20,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 //Importa tanto o modelo e o repositório para serem usados nas requisições
-import dw.tarefas_api.model.*;
-import dw.tarefas_api.repository.*;
+import dw.tarefas_api.model.Tarefa;
+import dw.tarefas_api.repository.TarefaRepository;
 import jakarta.validation.Valid;
 
 @RestController
@@ -31,8 +31,11 @@ public class TarefaController {
     @Autowired
     TarefaRepository rep;
 
+    //Implementamos try/catch em todas as rotas, deferente do exemplo fornecido, com o intuíto de deixar a API mais completa
+
     //POST / : criar um artigo novo
     @PostMapping("/")
+    //Aqui são implementadas as validações usando a anotação @Valid
     public ResponseEntity<Tarefa> createTarefa(@Valid @RequestBody Tarefa tr)  {
         try {
             Tarefa novaTr = rep.save(new Tarefa(tr.getDescricao(), tr.getPrioridade()));
@@ -84,6 +87,7 @@ public class TarefaController {
 
     //PUT /:id : atualizar uma tarefa dado um id
     @PutMapping("/{id}")
+    //Aqui são implementadas as validações usando a anotação @Valid
     public ResponseEntity<Tarefa> updateTarefa(@Valid @RequestBody Tarefa tr, @PathVariable("id") long id) {
         try {
             Optional<Tarefa> data = rep.findById(id);
@@ -93,7 +97,7 @@ public class TarefaController {
                 oldTarefa.setDescricao(tr.getDescricao());
                 oldTarefa.setConcluida(tr.isConcluida());
                 oldTarefa.setPrioridade(tr.getPrioridade());
-
+                //Aqui não salvamos a alteração no banco no ResponseEntity, mas sim em uma variável para deixar o código mais intuitivo.
                 Tarefa updated = rep.save(oldTarefa);
                 return new ResponseEntity<>(updated, HttpStatus.OK);
             } else {
@@ -107,10 +111,19 @@ public class TarefaController {
 
     //DELETE /:id : deleta uma tarefa dado um id
     @DeleteMapping("/{id}")
-    public ResponseEntity<HttpStatus> deleteArtigo(@PathVariable("id") long id) {
+    public ResponseEntity<HttpStatus> deleteTarefa(@PathVariable("id") long id) {
         try {
-            rep.deleteById(id);
-            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+
+            //Primeiro nós buscamos para ver se realmente existe o que deletar, se não existir tem um tratamento específico para isso
+            Optional<Tarefa> data = rep.findById(id);
+
+            if(data.isPresent())    {
+                rep.deleteById(id);
+                return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+            } else {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }  
+
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
@@ -118,7 +131,7 @@ public class TarefaController {
 
     //GET /pendentes: busca por tarefas não concluidas
     @GetMapping("/pendentes")
-    public ResponseEntity<List<Tarefa>> getAllPendentes()  {
+    public ResponseEntity<List<Tarefa>> getAllTarefasPendentes()  {
         try {
             List<Tarefa> ltr = new ArrayList<Tarefa>();
 
@@ -136,13 +149,14 @@ public class TarefaController {
 
     //PATCH: /:id/concluir: altera uma tarefa como concluida baseado em um id
     @PatchMapping("/{id}/concluir")
-    public ResponseEntity<Tarefa> updateConcluida(@PathVariable("id") long id)  {
+    public ResponseEntity<Tarefa> updateTarefaConcluida(@PathVariable("id") long id)  {
         try {
             Optional<Tarefa> data = rep.findById(id);
 
             if(data.isPresent())  {
                 Tarefa oldTarefa = data.get();
                 oldTarefa.setConcluida(true);
+                //Aqui não salvamos a alteração no banco no ResponseEntity, mas sim em uma variável para deixar o código mais intuitivo.
                 Tarefa updated = rep.save(oldTarefa);
                 return new ResponseEntity<>(updated, HttpStatus.OK);
             } else {
